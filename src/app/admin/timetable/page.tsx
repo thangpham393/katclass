@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock,
   DoorOpen,
+  CalendarX2,
   FilterX,
   GraduationCap,
   School,
@@ -21,6 +22,7 @@ import { LoadingRows, ErrorNote } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 import { fetchSessionsInRange, sessionClassLabel, LEVEL_LABELS, WEEKDAY_LABELS, type SessionRow } from "@/lib/db";
 import { useLoad } from "@/lib/use-load";
+import { fetchHolidaysInRange, holidayOn, type HolidayRow } from "@/lib/db-holidays";
 
 function isoDate(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -68,6 +70,7 @@ export default function AdminTimetablePage() {
   const [view, setView] = useState<"week" | "day">("week");
   const { days, from, to } = useMemo(() => weekOf(offset), [offset]);
   const sessions = useLoad(() => fetchSessionsInRange(from, to), [from, to]);
+  const holidays = useLoad(() => fetchHolidaysInRange(from, to), [from, to]);
   const todayIso = isoDate(new Date());
   const [selectedIso, setSelectedIso] = useState(todayIso);
 
@@ -222,17 +225,21 @@ export default function AdminTimetablePage() {
           const count = (byDate.get(iso) ?? []).filter((s) => s.status !== "cancelled").length;
           const isToday = iso === todayIso;
           const isSelected = view === "day" && iso === selectedIso;
+          const holiday = holidayOn(holidays.data, iso);
           return (
             <button
               key={iso}
               onClick={() => gotoDay(iso)}
+              title={holiday ? `Nghỉ: ${holiday.name}` : undefined}
               className={cn(
                 "rounded-xl border px-1 py-2 text-center transition-all",
                 isSelected
                   ? "border-brand-600 bg-brand-600 text-white shadow-soft"
-                  : isToday
-                    ? "border-brand-300 bg-brand-50 text-brand-700 hover:border-brand-400"
-                    : "bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground",
+                  : holiday
+                    ? "border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300"
+                    : isToday
+                      ? "border-brand-300 bg-brand-50 text-brand-700 hover:border-brand-400"
+                      : "bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground",
               )}
             >
               <div className="text-[10px] font-bold uppercase tracking-wide opacity-80">
@@ -240,7 +247,7 @@ export default function AdminTimetablePage() {
               </div>
               <div className="text-lg font-extrabold leading-tight">{d.getDate()}</div>
               <div className={cn("text-[10px]", isSelected ? "text-white/85" : "text-muted-foreground")}>
-                {count > 0 ? `${count} buổi` : "—"}
+                {count > 0 ? `${count} buổi` : holiday ? "Nghỉ" : "—"}
               </div>
             </button>
           );
@@ -311,19 +318,20 @@ export default function AdminTimetablePage() {
       {/* ===== Nội dung ===== */}
       {sessions.loading ? (
         <Card><LoadingRows rows={6} /></Card>
-      ) : filtered.length === 0 ? (
+      ) : filtered.length === 0 && !(holidays.data?.length) ? (
         <Empty
           icon={CalendarDays}
           title="Tuần này chưa có buổi học nào"
           description="Xác nhận lịch tuần cho các lớp rồi bấm “Sinh buổi học” trong trang chi tiết lớp — buổi học sẽ hiện lên đây."
         />
       ) : view === "week" ? (
-        <WeekGrid days={days} byDate={byDate} todayIso={todayIso} />
+        <WeekGrid days={days} byDate={byDate} todayIso={todayIso} holidays={holidays.data} />
       ) : (
         <DayGrid
           iso={selectedIso}
           list={byDate.get(selectedIso) ?? []}
           isToday={selectedIso === todayIso}
+          holiday={holidayOn(holidays.data, selectedIso)}
         />
       )}
     </div>
@@ -338,10 +346,12 @@ function WeekGrid({
   days,
   byDate,
   todayIso,
+  holidays,
 }: {
   days: Date[];
   byDate: Map<string, SessionRow[]>;
   todayIso: string;
+  holidays: HolidayRow[] | null;
 }) {
   return (
     <div className="overflow-x-auto pb-2 scrollbar-thin">
@@ -351,17 +361,20 @@ function WeekGrid({
           const list = byDate.get(iso) ?? [];
           const isToday = iso === todayIso;
           const parts = ["morning", "afternoon", "evening"] as const;
+          const holiday = holidayOn(holidays, iso);
           return (
             <div
               key={iso}
               className={cn(
                 "min-w-0 rounded-xl border bg-card/60 p-1.5",
                 isToday && "border-brand-300 bg-brand-50/40 ring-1 ring-brand-200",
+                holiday && "border-rose-200 bg-rose-50/60",
               )}
             >
+              {holiday && <HolidayBanner h={holiday} compact />}
               {list.length === 0 ? (
                 <div className="grid h-24 place-items-center text-xs text-muted-foreground/60">
-                  Trống
+                  {holiday ? "Trung tâm nghỉ" : "Trống"}
                 </div>
               ) : (
                 <div className="space-y-1.5">
@@ -465,7 +478,38 @@ function withLanes(list: SessionRow[]): { placed: { s: SessionRow; lane: number 
   return { placed, laneCount: Math.max(1, laneEnds.length) };
 }
 
-function DayGrid({ iso, list, isToday }: { iso: string; list: SessionRow[]; isToday: boolean }) {
+function HolidayBanner({ h, compact = false }: { h: HolidayRow; compact?: boolean }) {
+  const fmt = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-1.5 rounded-lg bg-rose-100 font-semibold text-rose-700",
+        compact ? "mb-1.5 px-2 py-1 text-[11px]" : "px-4 py-2.5 text-sm",
+      )}
+      title={h.note ?? undefined}
+    >
+      <CalendarX2 className={compact ? "h-3 w-3 shrink-0" : "h-4 w-4 shrink-0"} />
+      <span className="truncate">
+        Nghỉ: {h.name}
+        {!compact && h.start_date !== h.end_date && (
+          <span className="font-normal"> ({fmt(h.start_date)} – {fmt(h.end_date)})</span>
+        )}
+      </span>
+    </div>
+  );
+}
+
+function DayGrid({
+  iso,
+  list,
+  isToday,
+  holiday,
+}: {
+  iso: string;
+  list: SessionRow[];
+  isToday: boolean;
+  holiday?: HolidayRow;
+}) {
   const d = new Date(iso + "T00:00:00");
 
   const columns = useMemo(() => {
@@ -486,6 +530,7 @@ function DayGrid({ iso, list, isToday }: { iso: string; list: SessionRow[]; isTo
   }, [list]);
 
   if (list.length === 0) {
+    if (holiday) return <HolidayBanner h={holiday} />;
     return (
       <Empty
         icon={School}
@@ -507,6 +552,7 @@ function DayGrid({ iso, list, isToday }: { iso: string; list: SessionRow[]; isTo
 
   return (
     <Card className="overflow-hidden">
+      {holiday && <HolidayBanner h={holiday} />}
       <div className="border-b bg-secondary/40 px-4 py-2.5 text-sm font-bold">
         {WEEKDAY_LABELS[d.getDay()]}, {d.toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" })}
         <span className="ml-2 font-normal text-muted-foreground">

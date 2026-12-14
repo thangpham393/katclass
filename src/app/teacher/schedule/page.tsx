@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, CalendarX2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +21,7 @@ import {
   type TeachingSessionRow,
 } from "@/lib/db-tuition";
 import { useLoad } from "@/lib/use-load";
+import { fetchHolidaysInRange } from "@/lib/db-holidays";
 
 /** Cộng/trừ ngày cho một chuỗi YYYY-MM-DD (không lệch múi giờ). */
 function shiftISO(iso: string, days: number): string {
@@ -68,6 +69,11 @@ export default function TeacherSchedulePage() {
         ? fetchTeachingSessions(from, to, { teacherId, includeCancelled: true })
         : Promise.resolve([]),
     [teacherId, from, to],
+  );
+
+  const holidays = useLoad(
+    () => (from <= to ? fetchHolidaysInRange(from, to) : Promise.resolve([])),
+    [from, to],
   );
 
   const today = todayISO();
@@ -195,6 +201,20 @@ export default function TeacherSchedulePage() {
       </Card>
 
       {sessions.error && <ErrorNote message={sessions.error} />}
+
+      {(holidays.data ?? []).map((h) => (
+        <div
+          key={h.id}
+          className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700"
+        >
+          <CalendarX2 className="h-4 w-4 shrink-0" />
+          Trung tâm nghỉ: {h.name}
+          <span className="font-normal">
+            ({fmtDay(h.start_date)}
+            {h.end_date !== h.start_date && <> – {fmtDay(h.end_date)}</>})
+          </span>
+        </div>
+      ))}
 
       {sessions.loading ? (
         <LoadingRows rows={4} />

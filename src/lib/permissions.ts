@@ -177,6 +177,7 @@ export const ROUTE_PERMISSION: { prefix: string; perm: Permission }[] = [
   { prefix: "/admin/centers", perm: "settings.manage" },
   { prefix: "/admin/data", perm: "settings.manage" },
   { prefix: "/admin/classes", perm: "classes.manage" },
+  { prefix: "/admin/holidays", perm: "classes.manage" },
   { prefix: "/admin/students", perm: "students.manage" },
   { prefix: "/admin/teachers", perm: "team.manage" },
   { prefix: "/admin/makeup", perm: "makeup.manage" },

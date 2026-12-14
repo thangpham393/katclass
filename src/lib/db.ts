@@ -2,6 +2,7 @@
 
 import { getSupabase } from "./supabase";
 import { branchFilter, branchProfileFilter, branchStamp } from "./branch";
+import { fetchHolidayRanges } from "./db-holidays";
 import type { Role } from "./types";
 
 /* ============ Kiểu dữ liệu khớp bảng Supabase ============ */
@@ -858,12 +859,16 @@ export interface GenerateSessionsResult {
   created: number;
   skipped: number;
   conflicts: string[]; // mô tả các buổi bị trùng phòng/GV, không tạo được
+  /** Số buổi theo lịch tuần rơi vào ngày nghỉ của trung tâm → đã né, sinh bù ra sau. */
+  holidaySkipped: number;
 }
 
 /**
  * Sinh buổi học cho N tuần tới từ lịch tuần của lớp.
  * Buổi đã tồn tại (cùng ngày + giờ) thì bỏ qua; buổi trùng phòng/GV
  * (exclusion constraint 23P01) được gom lại trả về trong `conflicts`.
+ * Ngày nghỉ của trung tâm (center_holidays, 0077) được né: mỗi ngày nghỉ
+ * nới khoảng quét thêm 1 ngày nên buổi bị né được cộng ra sau kỳ nghỉ.
  */
 export async function generateSessions(
   classId: string,
@@ -878,7 +883,7 @@ export async function generateSessions(
   const [clsRes, schedRes, existingRes] = await Promise.all([
     supabase
       .from("classes")
-      .select("id, teacher_id, start_date, course_started_on, course:courses ( name, total_sessions )")
+      .select("id, teacher_id, branch_id, start_date, course_started_on, course:courses ( name, total_sessions )")
       .eq("id", classId)
       .single(),
     supabase.from("class_schedules").select("weekday, start_time, end_time, room_id, teacher_id").eq("class_id", classId),
@@ -926,9 +931,24 @@ export async function generateSessions(
       .reduce<string | null>((m, s) => (!m || s.date > m ? s.date : m), null);
     if (lastLive) offset = Math.max(offset, daysFromToday(lastLive) + 1);
   }
+  const holidays = await fetchHolidayRanges(
+    (clsRes.data as { branch_id: string | null }).branch_id,
+    todayISO(offset),
+  );
+  const isHoliday = (iso: string) => holidays.some((h) => iso >= h.start_date && iso <= h.end_date);
+  let holidaySkipped = 0;
   const cursor = new Date();
   cursor.setDate(cursor.getDate() + offset);
-  for (let i = offset; i < offset + weeks * 7; i++) {
+  // Ngày nghỉ không tính vào N tuần → nới thêm, tối đa 1 năm để tránh lặp vô hạn
+  let end = offset + weeks * 7;
+  const hardEnd = end + 366;
+  for (let i = offset; i < end; i++) {
+    if (isHoliday(todayISO(i))) {
+      holidaySkipped += schedules.filter((s) => s.weekday === cursor.getDay()).length;
+      if (end < hardEnd) end++;
+      cursor.setDate(cursor.getDate() + 1);
+      continue;
+    }
     for (const s of schedules) {
       if (s.weekday === cursor.getDay()) {
         candidates.push({
@@ -971,7 +991,7 @@ export async function generateSessions(
       throw error;
     }
   }
-  return { created, skipped, conflicts };
+  return { created, skipped, conflicts, holidaySkipped };
 }
 
 /** Một buổi sẽ được dời khi áp lịch tuần mới (migration 0055). */

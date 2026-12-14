@@ -1054,6 +1054,9 @@ function SessionsCard({
         {result && (
           <div className="mb-3 rounded-lg border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-800">
             Đã tạo <b>{result.created}</b> buổi mới, bỏ qua {result.skipped} buổi đã tồn tại.
+            {result.holidaySkipped > 0 && (
+              <> Đã né {result.holidaySkipped} buổi rơi vào ngày nghỉ của trung tâm (cộng ra sau kỳ nghỉ).</>
+            )}
             {result.conflicts.length > 0 && (
               <div className="mt-1 text-gold-800">
                 ⚠ {result.conflicts.length} buổi bị trùng lịch phòng/giáo viên, không tạo được:{" "}
