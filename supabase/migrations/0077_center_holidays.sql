@@ -22,7 +22,7 @@ create table if not exists public.center_holidays (
   end_date date not null,
   branch_id uuid references public.branches (id) on delete cascade, -- null = mọi chi nhánh
   note text,
-  created_by uuid references public.profiles (id) on delete set null default auth.uid(),
+  created_by uuid references public.profiles (id) on delete set null default public.my_profile_id(),
   created_at timestamptz not null default now(),
   constraint center_holidays_range check (end_date >= start_date)
 );
