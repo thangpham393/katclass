@@ -57,6 +57,8 @@ export interface QuestionContent {
   pinyin?: Record<string, string>;
   response_mode?: "text" | "drawing" | "oral" | "ordering";
   target_language?: "zh" | "vi";
+  /** Dịch / viết lại / sửa câu không chấm điểm: sau khi nộp chỉ hiện đáp án tham khảo. */
+  self_check?: boolean;
   /** Các cột cần nối; khóa đáp án là row:column, giá trị là a, b, c… */
   columns?: { label: string; options: string[]; images?: ({ url: string; alt: string } | null)[] }[];
   /** Sắp xếp câu có thêm ô viết Pinyin. Đáp án chứa hanzi, pinyin, order (JSON). */
@@ -151,6 +153,7 @@ export function validateQuestionDefinition(q: { type: QuestionType; content: Que
   if (c.left_tts !== undefined && (type !== "matching" || !strings(c.left_tts) || c.left_tts.length !== c.left?.length)) fail("Nội dung nghe không khớp số mục nối.");
   if (c.pinyin_mode !== undefined && !["auto","hidden"].includes(c.pinyin_mode)) fail("Chế độ phiên âm không hợp lệ.");
   if (c.response_mode !== undefined && (type !== "essay" || !["text","drawing","oral","ordering"].includes(c.response_mode))) fail("Cách nộp bài không hợp lệ.");
+  if (c.self_check !== undefined && (typeof c.self_check !== "boolean" || !["translation", "sentence_correction"].includes(type))) fail("Chỉ câu dịch / sửa câu mới đặt được chế độ không chấm điểm.");
   if (c.response_mode === "ordering" && (!strings(c.tokens) || c.tokens.length < 2)) fail("Cần ít nhất hai câu để sắp xếp đoạn văn.");
   if (type === "translation" || type === "sentence_correction" || type === "essay") {
     if (!c.prompt?.trim() || !strings(a)) fail(type === "essay" ? "Cần đề bài và bài mẫu tham khảo." : type === "sentence_correction" ? "Cần câu cần sửa và danh sách câu đúng được chấp nhận." : "Cần câu cần dịch và danh sách bản dịch được chấp nhận.");

@@ -21,6 +21,7 @@ export interface QuestionReview {
 export interface HomeworkReview { legacy: boolean; questions: QuestionReview[] }
 
 export function reviewStatus(review: QuestionReview) {
+  if (review.content?.self_check) return "reference";
   if (!review.total) return "manual";
   if (review.correct === review.total) return "correct";
   const empty = review.parts.every(p => p.actual == null || (typeof p.actual === "string" && !p.actual.trim()) ||

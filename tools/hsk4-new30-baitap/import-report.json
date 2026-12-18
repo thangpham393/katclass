@@ -1,0 +1,125 @@
+{
+  "textbook_id": "7b474513-28a8-5b01-93b3-cbe364e29784",
+  "textbook_code": "hsk4-new30",
+  "payload_sha256": "23a1d47e3c8dc40fc6664148b4f809986d56ab21e28ba36edeb5aaab3ad54418",
+  "mode": "verify",
+  "source_items": 2000,
+  "expected_records": 1760,
+  "existing_questions_in_lessons": 1760,
+  "new_records": 0,
+  "missing_answers": 0,
+  "types": {
+    "reorder": 240,
+    "fill_blank": 400,
+    "sentence_correction": 440,
+    "essay": 400,
+    "translation": 120,
+    "multiple_choice": 160
+  },
+  "lessons": [
+    {
+      "unit": 1,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 2,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 3,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 4,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 5,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 6,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 7,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 8,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 9,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 10,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 11,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 12,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 13,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 14,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 15,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 16,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 17,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 18,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 19,
+      "records": 88,
+      "new": 0
+    },
+    {
+      "unit": 20,
+      "records": 88,
+      "new": 0
+    }
+  ],
+  "verified_at": "2026-12-18T04:39:39.391134+00:00",
+  "verified_questions": 1760,
+  "verified_answers_with_explanation": 1760,
+  "metadata_unchanged": true
+}

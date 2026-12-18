@@ -15,7 +15,7 @@ import { QuestionInput } from "./question-player-input";
 import { WorkbookQuestionList } from "./workbook-question-list";
 import { isManualMedia } from "./question-manual-response";
 
-const labels = { correct: "Đúng", incorrect: "Sai", partial: "Đúng một phần", skipped: "Bỏ trống", manual: "Giáo viên chấm" };
+const labels = { correct: "Đúng", incorrect: "Sai", partial: "Đúng một phần", skipped: "Bỏ trống", manual: "Giáo viên chấm", reference: "Tham khảo · không chấm điểm" };
 
 export function HomeworkReviewPanel({ homeworkId, questions, showPinyin }: { homeworkId: string; questions: QuestionRow[]; showPinyin: boolean }) {
   const review = useLoad(() => fetchMyHomeworkReview(homeworkId), [homeworkId]);
@@ -43,12 +43,12 @@ export function HomeworkReviewPanel({ homeworkId, questions, showPinyin }: { hom
       return <Card key={q.id}><CardContent className="space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold">{sourceQuestionLabel(q, index)}</span><Badge variant="outline">{QUESTION_TYPE_LABELS[q.type]}</Badge></div>
-          <Badge variant={status === "correct" ? "jade" : status === "manual" ? "muted" : "gold"}>{labels[status]}{detail.total > 0 ? ` · ${detail.correct}/${detail.total}` : ""}</Badge>
+          <Badge variant={status === "correct" ? "jade" : status === "manual" || status === "reference" ? "muted" : "gold"}>{labels[status]}{detail.total > 0 ? ` · ${detail.correct}/${detail.total}` : ""}</Badge>
         </div>
         <QuestionPinyinContext.Provider value={{ show: showPinyin && pinyinAllowed(q), dictionary: q.content.pinyin }}>
           <fieldset disabled className="min-w-0 space-y-3"><QuestionImage image={q.content.image} /><QuestionInput question={q} value={actual} onChange={() => {}} /></fieldset>
           <div className="space-y-3">{detail.parts.map(part => <ReviewPartRow key={part.key} detail={detail} part={part} />)}</div>
-          {detail.explanation && <div className="rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm leading-relaxed"><p className="mb-1 font-semibold">Giải thích</p><QuestionText text={detail.explanation} /></div>}
+          {detail.explanation && <div className="rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm leading-relaxed"><p className="mb-1 font-semibold">{detail.type === "essay" ? "Bài mẫu & giải thích" : "Giải thích"}</p><div className="whitespace-pre-wrap break-words"><QuestionText text={detail.explanation} /></div></div>}
         </QuestionPinyinContext.Provider>
       </CardContent></Card>;
     }} />
@@ -57,9 +57,9 @@ export function HomeworkReviewPanel({ homeworkId, questions, showPinyin }: { hom
 
 function ReviewPartRow({ detail, part }: { detail: QuestionReview; part: ReviewPart }) {
   return <div className={`space-y-2 rounded-xl border p-3 text-sm ${part.correct === true ? "border-emerald-200 bg-emerald-50/50" : part.correct === null ? "bg-muted/30" : "border-rose-200 bg-rose-50/50"}`}>
-    <p className="font-semibold">{part.label} · {part.correct === null ? "Chờ giáo viên chấm" : part.correct ? "Đúng" : "Chưa đúng"}</p>
+    <p className="font-semibold">{part.label} · {detail.content.self_check ? "Không chấm điểm" : part.correct === null ? "Chờ giáo viên chấm" : part.correct ? "Đúng" : "Chưa đúng"}</p>
     {!(typeof part.actual === "string" && isManualMedia(part.actual)) && <p className="whitespace-pre-wrap break-words"><span className="text-muted-foreground">Bạn trả lời: </span><QuestionText text={reviewAnswerText(detail, part, part.actual)} /></p>}
-    {part.expected != null && <p className="whitespace-pre-wrap break-words"><span className="font-medium text-emerald-800">{["translation", "sentence_correction"].includes(detail.type) ? "Mẫu được chấp nhận: " : "Đáp án đúng: "}</span><QuestionText text={reviewAnswerText(detail, part, part.expected)} /></p>}
+    {part.expected != null && <p className="whitespace-pre-wrap break-words"><span className="font-medium text-emerald-800">{detail.content.self_check ? "Đáp án tham khảo: " : ["translation", "sentence_correction"].includes(detail.type) ? "Mẫu được chấp nhận: " : "Đáp án đúng: "}</span><QuestionText text={reviewAnswerText(detail, part, part.expected)} /></p>}
     <p className="text-xs leading-relaxed text-muted-foreground">{part.reason}</p>
   </div>;
 }

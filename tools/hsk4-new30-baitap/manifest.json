@@ -1,0 +1,479 @@
+{
+  "root": "Google Drive/Drive của tôi/TÀI LIỆU GIẢNG DẠY KAT/HSK4",
+  "textbook": {
+    "code": "hsk4-new30",
+    "name": "HSK 4 — Tân giáo trình 3.0"
+  },
+  "sources": [
+    {
+      "unit": 1,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_1_Bai_tap.docx",
+        "sha256": "fefaeb46bff07a98ac20bb39a0b84fc30578001e40aa45f9a6dce6b95f59cd90"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_1_Dap_an.docx",
+        "sha256": "6c7c39d0d1d10fab80198b31507d0daf8dd3a19f6cb02ad065917f495139876e"
+      },
+      "grammar": "任何  |  要是……就……  |  随着  |  一方面……另一方面……",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 2,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_2_Bai_tap.docx",
+        "sha256": "554a587110f206beb6847125373fa28a78982eb589c321b2fe144dcad1c518ef"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_2_Dap_an.docx",
+        "sha256": "63bebc3e27a77b223e84d5c1f5e5895d488ee2cd816b4d6831cfafd4ba7364e5"
+      },
+      "grammar": "……就是了  |  ……，不过……  |  并 / 并不 / 并没有  |  由于",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 3,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_3_Bai_tap (1).docx",
+        "sha256": "f60593a084320cc8e6dd5d51131504f0c1a589f81348e3ca6fffd9290f14c72c"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_3_Dap_an.docx",
+        "sha256": "4edb194b095b5f712878e982bd6b9451a84a8225d4a1f2b57cfb22d45bd58f96"
+      },
+      "grammar": "A 是 A，就是/不过……  |  不仅/不光……还/而且……  |  甚至  |  于是",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 4,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_4_Bai_tap.docx",
+        "sha256": "d765e7b777f70833f830a7fb020f29b474fc28339e111ee35f310695259da28e"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_4_Dap_an.docx",
+        "sha256": "7c6b260cfc2298b7285561037b4c6d2f162ceacf47a51d533fbbf36294322ed2"
+      },
+      "grammar": "V + 得/不了  |  再说  |  既……又/也……  |  来得及 / 来不及",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 5,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_5_Bai_tap (1).docx",
+        "sha256": "be7be698aee036c82a3bf8ad0a0239303333c928a42e2b049b4763982b8dfead"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_5_Dap_an.docx",
+        "sha256": "b6e6c100b37941bc647d5de520ceb804842293da7b9f6d87b5b7815cd175b899"
+      },
+      "grammar": "至少  |  够 / 不够  |  各×各的  |  等",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 6,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_6_Bai_tap.docx",
+        "sha256": "90f140ea439b89b31f2ef66304b887b7faa14a06910881c12da578f5e584e037"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_6_Dap_an.docx",
+        "sha256": "f415e1867db566e017c0b20074bd94be54f68da6925c1171f4acd534280cb7ee"
+      },
+      "grammar": "厉害  |  (没)有什么(好)×的  |  偶尔  |  ……，好……",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 7,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_7_Bai_tap.docx",
+        "sha256": "0830205a66707803d4357568db5360f306511bf6e9a53b29007997c8570e4ea5"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_7_Dap_an.docx",
+        "sha256": "a4934e3ff6e0c2b25fb391095b8f2e49d51c41c1f3702507d78b62d17005390a"
+      },
+      "grammar": "在……方面  |  既然……，就……  |  拿……来说  |  使 + tân ngữ + vị ngữ",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 8,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_8_Bai_tap.docx",
+        "sha256": "8011f52e982c065f9a217219291e863b9e33556cd75d87d11442751cf1316d8e"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_8_Dap_an.docx",
+        "sha256": "de444808b47be01450f686a023d0aa609fdfb35be709b194330e54adffc24fc4"
+      },
+      "grammar": "不管……，都/也……  |  ……，否则……  |  跟……相比  |  有A有B",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 9,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_9_Bai_tap.docx",
+        "sha256": "9a9e5f447f3fb3a6a8096ad2994fe573ee6cb34fb798e8f9dbc48ab1e8bc2406"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_9_Dap_an.docx",
+        "sha256": "3b218d7b6f9f8473ce0efc7d6409241527de1a244afd568e196a4b07c2a11f42"
+      },
+      "grammar": "不……也……  |  尽管……，但是/可是……  |  此  |  从来",
+      "section7": "TÌM TỪ GẦN NGHĨA / TRÁI NGHĨA",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 10,
+      "exercises": {
+        "file": "HSK4 1 BÀI TẬP/Bai_10_Bai_tap.docx",
+        "sha256": "a2c98a2644644dc7e325e5997654660e134b8de9210b104a7ba13a88bcca83fa"
+      },
+      "answers": {
+        "file": "HSK4 1 ĐÁP ÁN/Bai_10_Dap_an.docx",
+        "sha256": "4ef39111248bb0434f43a7d60ed873879bd2a040f20b4a2a067aacb1206bd785"
+      },
+      "grammar": "说什么/怎么着也得×  |  有的是  |  而  |  再次",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 11,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_11_Bai_tap.docx",
+        "sha256": "06f102ec83b69793e4abab7bc99b1655dd2cab34faf1edfbc03d1436bcc5f618"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_11_Dap_an.docx",
+        "sha256": "3138b1732fea666e11e05c6e48110895f87ea2df61aaad043738ea51dd466c58"
+      },
+      "grammar": "即使……也……  |  就是……也……  |  不是……而是……  |  就是说",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 12,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_12_Bai_tap.docx",
+        "sha256": "53c9c8bb8912e1c1f3c4a486e532947b7b77c508738a28c3b58a806abafa144d"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_12_Dap_an.docx",
+        "sha256": "db44a357f7f24f8c0cdf3c7c5adbbf18eb8a256e6914f8ef7f25e99ac7363fc7"
+      },
+      "grammar": "不怎么  |  双重否定  |  无论……都/也……  |  为了……而……",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 13,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_13_Bai_tap.docx",
+        "sha256": "89686c84f9a04192181bd7322ffdc5efe9baa226e6c94f4f11e4c0d999258f3c"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_13_Dap_an.docx",
+        "sha256": "93b602f32eb58a4ee646d15dcbc9c71b20f3c8e1b9a0d7dad030d7e9f874e3af"
+      },
+      "grammar": "怎么都/也不/没……  |  一X比一X  |  大约/左右  |  作为",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 14,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_14_Bai_tap.docx",
+        "sha256": "1df1c9ad4258be367e9cf565553818a433f59bf1053721ec12d639f6b742fb9a"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_14_Dap_an.docx",
+        "sha256": "6f153957843206b32348dc0682ae423252f8f4939d286feb0f17a1dc825ccc72"
+      },
+      "grammar": "究竟  |  首先……然后/其次……  |  加上  |  对于",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 15,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_15_Bai_tap.docx",
+        "sha256": "078d531ac5e42689b8359ff80a39f33a0aeb2a80184324005987a1fb00726d2b"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_15_Dap_an.docx",
+        "sha256": "18a328996c959b50a1c5991359b433ace3315dd8450af62bd2da7e9bc08e1f02"
+      },
+      "grammar": "再也不/没……  |  由  |  把 + 宾语 + V一V/V了V  |  A不如B",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 16,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_16_Bai_tap.docx",
+        "sha256": "db205f81c1485ff6cce530fbf8433622a8a9d2bb71d5f1939c98b027fda3d3ec"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_16_Dap_an.docx",
+        "sha256": "4a20f4477489b44fba2255fd743583977a720d504f94964981854e49fae14520"
+      },
+      "grammar": "把 + 宾语 + V了  |  并且  |  说不定  |  却",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 17,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_17_Bai_tap.docx",
+        "sha256": "85efb45b1d4df1a332be0a49b804a15a33b8f33b5deb22251efda78601bd92d0"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_17_Dap_an.docx",
+        "sha256": "5bd602741fd860e97a9ecea3bce578cf589079909159c87f2f6ef36f50d0b933"
+      },
+      "grammar": "你V你的吧  |  一A一B  |  表扬/批评+人+行为  |  连……都/也……，……更……",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 18,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_18_Bai_tap.docx",
+        "sha256": "22b7d93e4038cb0a9c75740076fae1243db6abba3c30b7fda114427dace67404"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_18_Dap_an.docx",
+        "sha256": "cf9d3177f377302659f23d95dfa6af089e67418a3814982cf8946152bceb82cd"
+      },
+      "grammar": "数词+形容词+量词  |  让/叫被动句  |  到底  |  然而",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 19,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_19_Bai_tap.docx",
+        "sha256": "f85175deada47f07cdc99463780620d0e45d448d731432672aa9734e201f0dd8"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_19_Dap_an.docx",
+        "sha256": "14e0ce7739a78c4d74be9b42ace3e1302368fad70543d5a42126086789a79a81"
+      },
+      "grammar": "不是……就是……  |  V+一X是一X  |  把+动量补语  |  把+时量补语",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    },
+    {
+      "unit": 20,
+      "exercises": {
+        "file": "HSK4 2 BÀI TẬP/Bai_20_Bai_tap.docx",
+        "sha256": "20ea7394e12b1214015cf4a3b750ea1d11392ae1c148c1e94ab8af6c0e999603"
+      },
+      "answers": {
+        "file": "HSK4 2 ĐÁP ÁN/Bai_20_Dap_an.docx",
+        "sha256": "910ca3247a328a23133a264ea4511e2b24a8c941f1232fc047ce3399056af8af"
+      },
+      "grammar": "难道  |  反问句  |  X就X(点儿)吧  |  要是……否则……",
+      "section7": "PHÂN BIỆT NGHĨA VÀ CÁCH DÙNG TỪ",
+      "source_items": 100,
+      "records": 88,
+      "types": {
+        "reorder": 12,
+        "fill_blank": 20,
+        "sentence_correction": 22,
+        "essay": 20,
+        "translation": 6,
+        "multiple_choice": 8
+      }
+    }
+  ],
+  "payload_sha256": "23a1d47e3c8dc40fc6664148b4f809986d56ab21e28ba36edeb5aaab3ad54418",
+  "records": 1760,
+  "types": {
+    "reorder": 240,
+    "fill_blank": 400,
+    "sentence_correction": 440,
+    "essay": 400,
+    "translation": 120,
+    "multiple_choice": 160
+  }
+}

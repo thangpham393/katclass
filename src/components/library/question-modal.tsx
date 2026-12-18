@@ -58,6 +58,7 @@ export function QuestionModal({
   const [writtenHanzi, setWrittenHanzi] = useState(writtenAnswer.hanzi ?? "");
   const [writtenPinyin, setWrittenPinyin] = useState(writtenAnswer.pinyin ?? "");
   const [targetLanguage, setTargetLanguage] = useState<"zh" | "vi">(question?.content.target_language ?? "zh");
+  const [selfCheck, setSelfCheck] = useState(question?.content.self_check === true);
   const [acceptedTranslations, setAcceptedTranslations] = useState(question && ["translation", "sentence_correction", "essay"].includes(question.type) ?
     (Array.isArray(answer) ? answer.join("\n") : typeof answer === "string" ? answer : "") : "");
   const [requirePinyin, setRequirePinyin] = useState(question?.content.require_pinyin ?? false);
@@ -113,7 +114,8 @@ export function QuestionModal({
       const accepted = [...new Set(acceptedTranslations.split("\n").map(s => s.trim()).filter(Boolean))];
       if (!prompt.trim() || !accepted.length) return setError("Nhập đề bài và ít nhất một đáp án hoặc bài mẫu.");
       content = { prompt: prompt.trim(), passage: passage.trim() || undefined, hint: hint.trim() || undefined, target_language: targetLanguage,
-        tokens: type === "essay" && responseMode === "ordering" ? sentence.split("\n").map(s => s.trim()).filter(Boolean) : undefined };
+        tokens: type === "essay" && responseMode === "ordering" ? sentence.split("\n").map(s => s.trim()).filter(Boolean) : undefined,
+        self_check: type !== "essay" && selfCheck ? true : undefined };
       ans = accepted;
     } else if (type === "hanzi_pinyin") {
       if (!prompt.trim() || !writtenHanzi.trim() || !writtenPinyin.trim()) return setError("Nhập đề bài và đủ hai đáp án chữ Hán, Pinyin.");
@@ -277,7 +279,8 @@ export function QuestionModal({
             <Field label="Đáp án Pinyin" required><Input value={writtenPinyin} onChange={e => setWrittenPinyin(e.target.value)} /></Field>
           </>}
           <Field label="Gợi ý"><Input value={hint} onChange={e => setHint(e.target.value)} /></Field>
-          {type !== "essay" && <p className="text-xs text-muted-foreground">Chấm theo đáp án đã khai báo, bỏ qua khoảng trắng, chữ hoa và dấu câu; Pinyin vẫn cần đúng dấu thanh.</p>}
+          {(type === "translation" || type === "sentence_correction") && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={selfCheck} onChange={e => setSelfCheck(e.target.checked)} />Không chấm điểm — sau khi nộp chỉ hiện đáp án tham khảo</label>}
+          {type !== "essay" && !(selfCheck && type !== "hanzi_pinyin") && <p className="text-xs text-muted-foreground">Chấm theo đáp án đã khai báo, bỏ qua khoảng trắng, chữ hoa và dấu câu; Pinyin vẫn cần đúng dấu thanh.</p>}
         </>}
 
         {type === "reading" && <div className="space-y-4">
