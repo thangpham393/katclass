@@ -26,6 +26,7 @@ import { Empty } from "@/components/ui/empty";
 import { LoadingRows, ErrorNote } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 import {
+  courseSessionsLabel,
   deleteMember,
   fetchClasses,
   fetchCourses,
@@ -888,7 +889,7 @@ function CreateStudentModal({
                   />
                   <span className="text-sm">
                     {c.name}
-                    <span className="ml-1 text-xs text-muted-foreground">({c.total_sessions} buổi)</span>
+                    <span className="ml-1 text-xs text-muted-foreground">({courseSessionsLabel(c.total_sessions)})</span>
                   </span>
                 </label>
               ))

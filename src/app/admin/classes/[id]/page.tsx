@@ -14,6 +14,7 @@ import { Progress } from "@/components/ui/progress";
 import { Select, Field } from "@/components/ui/select";
 import { LoadingRows, ErrorNote } from "@/components/ui/loading";
 import {
+  courseSessionsLabel,
   fetchClass,
   fetchClassStudents,
   fetchClassSessions,
@@ -243,7 +244,7 @@ export default function AdminClassDetailPage() {
               >
                 <option value="">— Chưa gán —</option>
                 {(courses.data ?? []).map((course) => (
-                  <option key={course.id} value={course.id}>{course.name} ({course.total_sessions} buổi)</option>
+                  <option key={course.id} value={course.id}>{course.name} ({courseSessionsLabel(course.total_sessions)})</option>
                 ))}
               </Select>
             </div>
@@ -1215,7 +1216,7 @@ function AdvanceCourseModal({
                 .filter((c) => c.id !== cls.course?.id)
                 .map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name} ({c.total_sessions} buổi)
+                    {c.name} ({courseSessionsLabel(c.total_sessions)})
                   </option>
                 ))}
             </Select>

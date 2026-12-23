@@ -23,6 +23,11 @@ export interface CourseRow {
   created_at: string;
 }
 
+/** total_sessions = 0 → khóa tuỳ chỉnh số buổi (gia sư, theo nhu cầu HV): không giới hạn buổi. */
+export function courseSessionsLabel(total: number | null | undefined): string {
+  return total && total > 0 ? `${total} buổi` : "Số buổi tuỳ chỉnh";
+}
+
 export interface RoomRow {
   id: string;
   name: string;

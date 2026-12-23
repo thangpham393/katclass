@@ -16,6 +16,7 @@ import {
   updateCourse,
   deleteCourse,
   dbErrorMessage,
+  courseSessionsLabel,
   LEVELS,
   LEVEL_LABELS,
   type CourseRow,
@@ -52,7 +53,7 @@ export default function AdminCoursesPage() {
       if (level && c.level !== level) return false;
       if (!terms.length) return true;
       const hay = normalize(
-        [c.name, c.description ?? "", c.level ? LEVEL_LABELS[c.level] ?? c.level : "", `${c.total_sessions} buoi`].join(" "),
+        [c.name, c.description ?? "", c.level ? LEVEL_LABELS[c.level] ?? c.level : "", normalize(courseSessionsLabel(c.total_sessions))].join(" "),
       );
       return terms.every((t) => hay.includes(t));
     });
@@ -151,7 +152,7 @@ export default function AdminCoursesPage() {
               <div className="mt-3 font-bold">{c.name}</div>
               <div className="mt-1 flex items-center gap-2">
                 {c.level && <Badge variant="default">{LEVEL_LABELS[c.level] ?? c.level}</Badge>}
-                <Badge variant="muted">{c.total_sessions} buổi</Badge>
+                <Badge variant="muted">{courseSessionsLabel(c.total_sessions)}</Badge>
               </div>
               {c.description && (
                 <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">{c.description}</p>
@@ -187,7 +188,9 @@ function CourseModal({
   const course = isNew ? null : editing;
   const [name, setName] = useState(course?.name ?? "");
   const [level, setLevel] = useState(course?.level ?? "HSK1");
-  const [totalSessions, setTotalSessions] = useState(course?.total_sessions ?? 24);
+  // Tuỳ chỉnh (gia sư, theo nhu cầu HV) lưu total_sessions = 0: DB không chặn sinh buổi (0062)
+  const [customSessions, setCustomSessions] = useState(course ? !(course.total_sessions > 0) : false);
+  const [totalSessions, setTotalSessions] = useState(course && course.total_sessions > 0 ? course.total_sessions : 24);
   const [description, setDescription] = useState(course?.description ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -196,7 +199,7 @@ function CourseModal({
     e.preventDefault();
     setSaving(true);
     setError(null);
-    const payload = { name: name.trim(), level, total_sessions: totalSessions, description: description.trim() || null };
+    const payload = { name: name.trim(), level, total_sessions: customSessions ? 0 : totalSessions, description: description.trim() || null };
     try {
       if (isNew) await createCourse(payload);
       else await updateCourse(course!.id, payload);
@@ -222,7 +225,23 @@ function CourseModal({
               ))}
             </Select>
           </Field>
-          <Field label="Số buổi chuẩn" required>
+          <Field label="Số buổi" required>
+            <Select
+              value={customSessions ? "custom" : "fixed"}
+              onChange={(e) => setCustomSessions(e.target.value === "custom")}
+            >
+              <option value="fixed">Cố định</option>
+              <option value="custom">Tuỳ chỉnh (theo nhu cầu HV)</option>
+            </Select>
+          </Field>
+        </div>
+        {customSessions ? (
+          <p className="-mt-1 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
+            Khóa không giới hạn số buổi — phù hợp lớp gia sư. Số buổi của từng HV tính theo gói học phí;
+            lớp sinh buổi theo số tuần, không bị chặn &quot;đã đủ buổi&quot;.
+          </p>
+        ) : (
+          <Field label="Số buổi chuẩn">
             <Input
               type="number"
               min={1}
@@ -231,7 +250,7 @@ function CourseModal({
               required
             />
           </Field>
-        </div>
+        )}
         <Field label="Mô tả">
           <Input
             value={description}

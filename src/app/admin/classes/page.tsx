@@ -12,6 +12,7 @@ import { Select, Field } from "@/components/ui/select";
 import { Empty } from "@/components/ui/empty";
 import { LoadingRows, ErrorNote } from "@/components/ui/loading";
 import {
+  courseSessionsLabel,
   fetchClasses,
   fetchClassProgress,
   fetchCourses,
@@ -366,7 +367,7 @@ function CreateClassModal({ onClose, onSaved }: { onClose: () => void; onSaved: 
             <Select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
               <option value="">— Chọn khóa —</option>
               {(courses.data ?? []).map((c) => (
-                <option key={c.id} value={c.id}>{c.name} ({c.total_sessions} buổi)</option>
+                <option key={c.id} value={c.id}>{c.name} ({courseSessionsLabel(c.total_sessions)})</option>
               ))}
             </Select>
           </Field>
